@@ -293,6 +293,59 @@
   }
 
   /* ====== Kalkulator Risiko Trading ====== */
+  /* ====== Jurnal Trading ====== */
+  .tr-tabs { display: flex; gap: 8px; max-width: 420px; margin: 0 auto 12px; }
+  .tr-tabs button { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-family: inherit; font-size: 14px; font-weight: 700; color: #666; cursor: pointer; }
+  .tr-tabs button.on { background: #c0392b; border-color: #c0392b; color: #fff; }
+  .jr-seg { display: flex; gap: 8px; margin-bottom: 12px; }
+  .jr-seg button { flex: 1; padding: 11px; border-radius: 10px; border: 1px solid var(--border); background: #fff; font-family: inherit; font-size: 15px; font-weight: 800; color: #555; cursor: pointer; }
+  .jr-seg button.on.p { background: #2c7a54; border-color: #2c7a54; color: #fff; }
+  .jr-seg button.on.l { background: #c0392b; border-color: #c0392b; color: #fff; }
+  .jr-msg { font-size: 13px; font-weight: 700; min-height: 18px; margin-top: 8px; }
+  .jr-link { display: block; width: 100%; margin: 8px 0 4px; padding: 8px; border: 0; background: transparent; color: #2c7a54; font-family: inherit; font-size: 13px; font-weight: 700; text-decoration: underline; cursor: pointer; }
+  .jr-card { background: #0b0b0d; color: #fff; border-radius: 14px; padding: 14px; margin-top: 16px; }
+  .jr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; font-size: 15px; }
+  .jr-sel { background: #1c1c20; color: #fff; border: 1px solid #333; border-radius: 8px; padding: 6px 8px; font-family: inherit; font-size: 13px; }
+  .jr-empty { color: #999; font-size: 13px; text-align: center; padding: 18px 0; }
+  .jr-donut-wrap { position: relative; width: 150px; height: 150px; margin: 6px auto 8px; }
+  .jr-donut { width: 100%; height: 100%; }
+  .jr-donut-mid { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 18px; }
+  .jr-tot { font-weight: 800; line-height: 1.2; }
+  .jr-tl { font-size: 12px; color: #aaa; margin-top: 2px; }
+  .jr-gpgl { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+  .jr-k { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ccc; }
+  .jr-k i { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+  .jr-k2 { font-size: 11px; color: #888; margin-top: 2px; }
+  .jr-v { font-size: 15px; font-weight: 800; margin-top: 2px; }
+  .jr-bar { margin: 12px 0 4px; }
+  .jr-bl { font-size: 13px; color: #ddd; margin-bottom: 6px; }
+  .jr-track { position: relative; height: 12px; border-bottom: 1px solid #555; }
+  .jr-fill { height: 12px; background: linear-gradient(90deg, #3a1d14, #6b3a1a 55%, #3d5a1e); border: 1px solid #7a5a2a; border-radius: 2px; }
+  .jr-badge { position: absolute; top: 14px; transform: translateX(-50%); background: #4a5560; color: #fff; font-size: 11px; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+  .jr-scale { display: flex; justify-content: space-between; font-size: 11px; color: #888; margin-top: 2px; padding-top: 16px; }
+  .jr-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+  .jr-stats div { background: #151518; border-radius: 8px; padding: 8px 10px; }
+  .jr-stats span { display: block; font-size: 11px; color: #888; }
+  .jr-stats b { font-size: 13px; }
+  .jr-gtop { display: flex; align-items: flex-end; gap: 18px; margin: 16px 0 6px; }
+  .jr-gv { font-size: 18px; font-weight: 700; }
+  .jr-mode { margin-left: auto; display: flex; border: 1px solid #444; border-radius: 4px; overflow: hidden; }
+  .jr-mode button { background: transparent; color: #ddd; border: 0; padding: 7px 10px; font-family: inherit; font-size: 12px; cursor: pointer; }
+  .jr-mode button.on { background: #5aa9f8; color: #fff; }
+  .jr-chart { width: 100%; height: auto; display: block; }
+  .jr-hint { font-size: 11px; color: #888; margin: 6px 0; line-height: 1.5; }
+  .jr-sub { font-size: 12px; color: #aaa; margin: 14px 0 6px; font-weight: 700; }
+  .jr-scroll { overflow-x: auto; }
+  .jr-tbl { border-collapse: collapse; font-size: 11px; min-width: 100%; }
+  .jr-tbl th { color: #888; font-weight: 600; padding: 4px 6px; text-align: right; }
+  .jr-tbl td { padding: 6px; text-align: right; color: #666; white-space: nowrap; }
+  .jr-tbl td:first-child, .jr-tbl th:first-child { text-align: left; color: #fff; position: sticky; left: 0; background: #0b0b0d; }
+  .jr-tbl td.up { color: #5aa9f8; } .jr-tbl td.dn { color: #ff5a5a; }
+  .jr-list { max-height: 220px; overflow-y: auto; }
+  .jr-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #1f1f23; font-size: 13px; color: #ccc; }
+  .jr-row b { margin-left: auto; margin-right: 8px; }
+  .jr-x { border: 0; background: transparent; font-size: 14px; cursor: pointer; padding: 2px 4px; }
+  .jr-dl { width: 100%; margin-top: 14px; padding: 12px; border: 1px solid #333; border-radius: 10px; background: #1c1c20; color: #fff; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
   .tr-title { font-size: 20px; font-weight: 800; color: #c0392b; margin: 0 0 2px; }
   .tr-sub { font-size: 12px; color: #888; margin: 0 0 16px; }
   .tr-field { margin-bottom: 12px; }
@@ -389,7 +442,9 @@
 
     <div class="screen" id="screenTrading" hidden>
       <button class="back-btn" data-home>← Menu</button>
+      <div class="tr-tabs" id="trTabs"><button type="button" class="on" data-trtab="calc">🎯 Kalkulator</button><button type="button" data-trtab="jurnal">📒 Jurnal</button></div>
       <div class="omset-panel show" id="tradingPanel"></div>
+      <div class="omset-panel show" id="jurnalPanel" style="display:none"></div>
     </div>
   </main>
 
@@ -1459,7 +1514,7 @@ window.AmyamStore = (function () {
   }
   $("goPesanan").addEventListener("click", () => showScreen("pesanan"));
   $("goOmset").addEventListener("click", () => { renderOmset(); updateAiTag(); showScreen("omset"); });
-  $("goTrading").addEventListener("click", () => { renderTradeCalc(); showScreen("trading"); });
+  $("goTrading").addEventListener("click", () => { renderTradeCalc(); showScreen("trading"); if ($("trTabs")) { $("tradingPanel").style.display = "block"; $("jurnalPanel").style.display = "none"; document.querySelectorAll("#trTabs button").forEach((b) => b.classList.toggle("on", b.dataset.trtab === "calc")); } });
   document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", () => showScreen("home")));
 
   // Langganan data real-time
@@ -1684,6 +1739,316 @@ window.AmyamStore = (function () {
       statusEl.innerHTML = '<span class="err">\u274c ' + (err && err.message ? err.message : "Gagal memproses gambar") + '</span>';
     }
   }
+
+  // ====== Jurnal Trading (localStorage "amyam_jurnal", disimpan tanpa batas waktu) ======
+  const JR_KEY = "amyam_jurnal";
+  const JR_G = "#6dbf4b", JR_R = "#e8704a";
+  const JR_MONTHS = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+  const jrState = { sign: 1, range: "year", mode: "balance", built: false };
+  function jrPad(n) { return String(n).padStart(2, "0"); }
+  function jrYMD(d) { return d.getFullYear() + "-" + jrPad(d.getMonth() + 1) + "-" + jrPad(d.getDate()); }
+  function jrToday() { return jrYMD(new Date()); }
+  function jrDmy(s) { const p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  function jrLoad() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(JR_KEY) || "{}"); } catch (e) { o = {}; }
+    if (!o || typeof o !== "object") o = {};
+    o.modal = Number(o.modal) || 0;
+    if (!Array.isArray(o.entries)) o.entries = [];
+    o.entries = o.entries.filter((e) => e && /^\d{4}-\d{2}-\d{2}$/.test(e.d) && isFinite(e.v)).map((e) => ({ d: e.d, v: Number(e.v) }));
+    o.entries.sort((a, b) => (a.d < b.d ? -1 : a.d > b.d ? 1 : 0));
+    return o;
+  }
+  function jrSave(o) {
+    try { localStorage.setItem(JR_KEY, JSON.stringify(o)); }
+    catch (e) { alert("Jurnal gagal disimpan (penyimpanan browser penuh/diblokir)."); }
+  }
+  function jrSigned(n) { return (n > 0 ? "+" : n < 0 ? "\u2212" : "") + "Rp " + Math.abs(Math.round(n)).toLocaleString("id-ID"); }
+  function jrCompact(n) {
+    const a = Math.abs(n), s = n < 0 ? "-" : "";
+    if (a >= 1e9) return s + (a / 1e9).toFixed(a >= 1e10 ? 0 : 1).replace(".0", "") + "M";
+    if (a >= 1e6) return s + (a / 1e6).toFixed(a >= 1e7 ? 0 : 1).replace(".0", "") + "jt";
+    if (a >= 1e3) return s + Math.round(a / 1e3) + "rb";
+    return s + Math.round(a);
+  }
+  function jrFmtField(el) { const v = omUang(el.value); el.value = v ? v.toLocaleString("id-ID") : ""; }
+  function jrRangeFrom(r) {
+    const n = new Date(), y = n.getFullYear(), m = n.getMonth();
+    if (r === "month") return y + "-" + jrPad(m + 1) + "-01";
+    if (r === "3m") return jrYMD(new Date(y, m - 2, 1));
+    if (r === "year") return y + "-01-01";
+    return null;
+  }
+  function jrCompute(o, range) {
+    const from = jrRangeFrom(range);
+    const before = from ? o.entries.filter((e) => e.d < from) : [];
+    const sel = from ? o.entries.filter((e) => e.d >= from) : o.entries.slice();
+    const base = o.modal + before.reduce((a, e) => a + e.v, 0);
+    let run = 0, peak = 0, maxDD = 0, maxDDpct = null, gp = 0, gl = 0, wins = 0, loss = 0, best = null, worst = null;
+    const pts = [{ run: 0, d: sel.length ? sel[0].d : null }];
+    sel.forEach((e) => {
+      run += e.v;
+      if (e.v > 0) { gp += e.v; wins++; } else if (e.v < 0) { gl += -e.v; loss++; }
+      if (!best || e.v > best.v) best = e;
+      if (!worst || e.v < worst.v) worst = e;
+      if (run > peak) peak = run;
+      const dd = peak - run;
+      if (dd > maxDD) maxDD = dd;
+      if (base + peak > 0) { const p = dd / (base + peak) * 100; if (maxDDpct === null || p > maxDDpct) maxDDpct = p; }
+      pts.push({ run: run, d: e.d });
+    });
+    return { sel: sel, base: base, run: run, gp: gp, gl: gl, wins: wins, loss: loss, best: best, worst: worst, maxDD: maxDD, maxDDpct: maxDDpct, pts: pts, days: sel.length };
+  }
+
+  // grafik garis generik (dipakai jurnal & simulasi)
+  function jrChartCore(vals, baseline, fmt, xl) {
+    const W = 340, H = 190, L = 6, R = 48, T = 10, B = 22;
+    let mn = Math.min(baseline, Math.min.apply(null, vals)), mx = Math.max(baseline, Math.max.apply(null, vals));
+    if (mx === mn) mx = mn + 1;
+    const pad = (mx - mn) * 0.08; mn -= pad; mx += pad;
+    const n = vals.length;
+    const X = (i) => L + (n <= 1 ? 0 : i / (n - 1)) * (W - L - R);
+    const Y = (v) => T + (1 - (v - mn) / (mx - mn)) * (H - T - B);
+    let s = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="jr-chart">';
+    for (let i = 0; i < 5; i++) {
+      const v = mn + (mx - mn) * i / 4, y = Y(v);
+      s += '<line x1="' + L + '" x2="' + (W - R + 4) + '" y1="' + y + '" y2="' + y + '" stroke="#2a2a2e" stroke-width="1"/>';
+      s += '<text x="' + (W - R + 8) + '" y="' + (y + 3) + '" fill="#aaa" font-size="9.5">' + fmt(v) + '</text>';
+    }
+    s += '<line x1="' + L + '" x2="' + (W - R + 4) + '" y1="' + Y(baseline) + '" y2="' + Y(baseline) + '" stroke="' + JR_R + '" stroke-width="1.2"/>';
+    s += '<polyline fill="none" stroke="' + JR_G + '" stroke-width="2" stroke-linejoin="round" points="' + vals.map((v, i) => X(i).toFixed(1) + "," + Y(v).toFixed(1)).join(" ") + '"/>';
+    s += '<circle cx="' + X(n - 1).toFixed(1) + '" cy="' + Y(vals[n - 1]).toFixed(1) + '" r="3" fill="' + JR_G + '"/>';
+    s += '<text x="' + L + '" y="' + (H - 6) + '" fill="#aaa" font-size="9.5">' + xl[0] + '</text>';
+    s += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" fill="#aaa" font-size="9.5" text-anchor="middle">' + xl[1] + '</text>';
+    s += '<text x="' + (W - R) + '" y="' + (H - 6) + '" fill="#aaa" font-size="9.5" text-anchor="end">' + xl[2] + '</text>';
+    return s + '</svg>';
+  }
+  function jrShortDate(s) { const p = s.split("-"); return p[2] + "/" + p[1] + "/" + p[0].slice(2); }
+  function jrChart(c, mode) {
+    const growth = mode === "growth" && c.base > 0;
+    const vals = c.pts.map((p) => growth ? p.run / c.base * 100 : c.base + p.run);
+    const baseline = growth ? 0 : c.base;
+    const rangeV = Math.max.apply(null, vals.concat([baseline])) - Math.min.apply(null, vals.concat([baseline]));
+    const fmt = growth ? (v) => v.toFixed(rangeV < 10 ? 1 : 0) + "%" : jrCompact;
+    const n = c.pts.length;
+    return jrChartCore(vals, baseline, fmt, [jrShortDate(c.pts[0].d), jrShortDate(c.pts[Math.floor((n - 1) / 2)].d), jrShortDate(c.pts[n - 1].d)]);
+  }
+  function jrDonut(c) {
+    const r = 62, C = 2 * Math.PI * r, tot = c.gp + c.gl, f = tot > 0 ? c.gp / tot : 0;
+    let s = '<svg viewBox="0 0 160 160" class="jr-donut"><g transform="rotate(-90 80 80)" fill="none" stroke-width="12">';
+    if (tot === 0) s += '<circle cx="80" cy="80" r="' + r + '" stroke="#333"/>';
+    else s += '<circle cx="80" cy="80" r="' + r + '" stroke="' + JR_R + '"/><circle cx="80" cy="80" r="' + r + '" stroke="' + JR_G + '" stroke-dasharray="' + (f * C).toFixed(2) + " " + C.toFixed(2) + '"/>';
+    return s + '</g></svg>';
+  }
+  function jrBar(label, valText, frac, minT, maxT) {
+    const f = Math.max(0, Math.min(1, isFinite(frac) ? frac : 1)) * 100;
+    const left = Math.max(10, Math.min(90, f));
+    return '<div class="jr-bar"><div class="jr-bl">' + label + '</div><div class="jr-track"><div class="jr-fill" style="width:' + f + '%"></div><div class="jr-badge" style="left:' + left + '%">' + valText + '</div></div><div class="jr-scale"><span>' + minT + '</span><span>' + maxT + '</span></div></div>';
+  }
+  function jrMonthly(o) {
+    const byYM = {};
+    o.entries.forEach((e) => { const k = e.d.slice(0, 7); byYM[k] = (byYM[k] || 0) + e.v; });
+    const keys = Object.keys(byYM).sort();
+    if (!keys.length) return "";
+    const rows = {}; let cum = 0;
+    keys.forEach((k) => {
+      const y = k.slice(0, 4), m = Number(k.slice(5, 7)) - 1, pnl = byYM[k], eq = o.modal + cum;
+      (rows[y] = rows[y] || {})[m] = { pnl: pnl, ret: eq > 0 ? pnl / eq : null };
+      cum += pnl;
+    });
+    const years = Object.keys(rows).sort().slice(-3);
+    const pctMode = o.modal > 0;
+    let h = '<div class="jr-sub">Per bulan' + (pctMode ? " (% dari saldo awal bulan)" : " (Rp)") + '</div><div class="jr-scroll"><table class="jr-tbl"><tr><th></th>' + JR_MONTHS.map((m) => "<th>" + m + "</th>").join("") + '<th>Tahun</th></tr>';
+    years.forEach((y) => {
+      h += "<tr><td><b>" + y + "</b></td>";
+      let comp = 1, sum = 0;
+      for (let m = 0; m < 12; m++) {
+        const c = rows[y][m];
+        if (!c) { h += "<td>\u00b7</td>"; continue; }
+        sum += c.pnl;
+        if (pctMode) {
+          if (c.ret === null) { h += "<td>\u2014</td>"; continue; }
+          comp *= (1 + c.ret);
+          h += '<td class="' + (c.ret >= 0 ? "up" : "dn") + '">' + (c.ret * 100).toFixed(1) + "%</td>";
+        } else h += '<td class="' + (c.pnl >= 0 ? "up" : "dn") + '">' + jrCompact(c.pnl) + "</td>";
+      }
+      const yv = pctMode ? (comp - 1) * 100 : sum;
+      h += '<td class="' + (yv >= 0 ? "up" : "dn") + '"><b>' + (pctMode ? yv.toFixed(1) + "%" : jrCompact(yv)) + "</b></td></tr>";
+    });
+    return h + "</table></div>";
+  }
+  function jrRenderReport() {
+    const box = $("jrReport"); if (!box) return;
+    const o = jrLoad();
+    const c = jrCompute(o, jrState.range);
+    const ro = (v, t) => '<option value="' + v + '"' + (jrState.range === v ? " selected" : "") + ">" + t + "</option>";
+    let h = '<div class="jr-card"><div class="jr-head"><b>\ud83d\udcca Laporan Jurnal</b><select id="jrRange" class="jr-sel">' + ro("month", "Bulan ini") + ro("3m", "3 bulan terakhir") + ro("year", "Tahun ini") + ro("all", "Semua") + "</select></div>";
+    if (!c.days) {
+      h += '<div class="jr-empty">' + (o.entries.length ? "Belum ada catatan di periode ini." : "Belum ada catatan. Isi profit/loss hari ini di atas.") + "</div></div>";
+      box.innerHTML = h; return;
+    }
+    const totTxt = jrSigned(c.run);
+    h += '<div class="jr-donut-wrap">' + jrDonut(c) + '<div class="jr-donut-mid"><div class="jr-tot" style="color:' + (c.run >= 0 ? JR_G : JR_R) + ";font-size:" + (totTxt.length > 14 ? 13 : 16) + 'px">' + totTxt + '</div><div class="jr-tl">Total</div></div></div>';
+    h += '<div class="jr-gpgl"><div><div class="jr-k"><i style="background:' + JR_G + '"></i>Gross Profit</div><div class="jr-v" style="color:' + JR_G + '">' + jrSigned(c.gp) + '</div><div class="jr-k2">' + c.wins + ' hari profit</div></div>';
+    h += '<div style="text-align:right"><div class="jr-k" style="justify-content:flex-end"><i style="background:' + JR_R + '"></i>Gross Loss</div><div class="jr-v" style="color:' + JR_R + '">' + (c.gl ? "\u2212Rp " + Math.round(c.gl).toLocaleString("id-ID") : "Rp 0") + '</div><div class="jr-k2">' + c.loss + " hari loss</div></div></div>";
+    const pf = c.gl > 0 ? c.gp / c.gl : (c.gp > 0 ? Infinity : 0);
+    const rf = c.maxDD > 0 ? c.run / c.maxDD : (c.run > 0 ? Infinity : 0);
+    const wr = c.wins / c.days * 100;
+    h += jrBar("Profit Factor", isFinite(pf) ? pf.toFixed(2) : "\u221e", pf / 4, "0", "4");
+    h += jrBar("Recovery Factor", isFinite(rf) ? rf.toFixed(2) : "\u221e", rf / 7, "0", "7");
+    h += jrBar("Win Rate (hari)", wr.toFixed(0) + "%", wr / 100, "0%", "100%");
+    if (c.maxDDpct !== null) h += jrBar("Max. Drawdown", c.maxDDpct.toFixed(1) + "%", c.maxDDpct / 100, "0%", "100%");
+    h += '<div class="jr-stats"><div><span>Rata-rata / hari</span><b>' + jrSigned(c.run / c.days) + "</b></div><div><span>Hari tercatat</span><b>" + c.days + "</b></div><div><span>Hari terbaik</span><b style=\"color:" + JR_G + '">' + jrSigned(c.best.v) + "</b></div><div><span>Hari terburuk</span><b style=\"color:" + JR_R + '">' + jrSigned(c.worst.v) + "</b></div>" + (c.maxDDpct === null ? "<div><span>Max. Drawdown</span><b>" + (c.maxDD ? "\u2212Rp " + Math.round(c.maxDD).toLocaleString("id-ID") : "Rp 0") + "</b></div>" : "") + "</div>";
+    const growthOk = c.base > 0;
+    const mode = (jrState.mode === "growth" && growthOk) ? "growth" : "balance";
+    const gPct = growthOk ? (c.run / c.base * 100) : null;
+    h += '<div class="jr-gtop"><div><div class="jr-gv" style="color:' + JR_G + '">' + (gPct === null ? "\u2014" : gPct.toFixed(2) + "%") + '</div><div class="jr-k2">Growth</div></div><div><div class="jr-gv" style="color:' + JR_R + '">' + (c.maxDDpct === null ? "\u2014" : c.maxDDpct.toFixed(2) + "%") + '</div><div class="jr-k2">Drawdown</div></div><div class="jr-mode"><button type="button" data-jrmode="balance" class="' + (mode === "balance" ? "on" : "") + '">Balance</button><button type="button" data-jrmode="growth" class="' + (mode === "growth" ? "on" : "") + '">Growth</button></div></div>';
+    h += jrChart(c, mode);
+    if (!growthOk) h += '<div class="jr-hint">Isi <b>Modal Awal</b> di atas untuk melihat Growth %.</div>';
+    h += jrMonthly(o);
+    h += '<div class="jr-sub">Riwayat (' + c.days + ')</div><div class="jr-list">' + c.sel.slice().reverse().map((e) => '<div class="jr-row"><span>' + jrDmy(e.d) + '</span><b style="color:' + (e.v >= 0 ? JR_G : JR_R) + '">' + jrSigned(e.v) + '</b><button type="button" class="jr-x" data-jrdel="' + e.d + '">\ud83d\uddd1\ufe0f</button></div>').join("") + "</div>";
+    h += '<button type="button" class="jr-dl" id="jrDlBtn">\u2b07\ufe0f Unduh Jurnal (CSV)</button></div>';
+    box.innerHTML = h;
+    const sc = box.querySelector(".jr-scroll"); if (sc) sc.scrollLeft = sc.scrollWidth;
+  }
+  function jrMsg(t, bad) { const m = $("jrMsg"); if (m) { m.style.color = bad ? "#c0392b" : "#2c7a54"; m.textContent = t; } }
+  function jrSaveEntry() {
+    const d = $("jrDate").value || jrToday();
+    const amt = omUang($("jrAmt").value);
+    if (!amt) { jrMsg("Isi nominal profit/loss dulu.", true); return; }
+    const o = jrLoad(), v = jrState.sign * amt;
+    const i = o.entries.findIndex((e) => e.d === d);
+    if (i >= 0) {
+      if (!confirm("Tanggal " + jrDmy(d) + " sudah ada catatan (" + jrSigned(o.entries[i].v) + ").\nGanti dengan " + jrSigned(v) + " ?")) return;
+      o.entries[i].v = v;
+    } else o.entries.push({ d: d, v: v });
+    jrSave(o);
+    $("jrAmt").value = "";
+    jrMsg((i >= 0 ? "\u2705 Diperbarui: " : "\u2705 Tersimpan: ") + jrDmy(d) + " \u00b7 " + jrSigned(v), false);
+    jrRenderReport();
+  }
+  function jrDelete(d) {
+    if (!confirm("Hapus catatan tanggal " + jrDmy(d) + "?")) return;
+    const o = jrLoad(); o.entries = o.entries.filter((e) => e.d !== d); jrSave(o); jrRenderReport();
+  }
+  function jrDownload() {
+    const o = jrLoad();
+    if (!o.entries.length) { alert("Belum ada catatan untuk diunduh."); return; }
+    const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const rows = [["Tanggal", "Profit/Loss (Rp)", "Saldo Kumulatif (Rp)"]];
+    let cum = o.modal;
+    o.entries.forEach((e) => { cum += e.v; rows.push([jrDmy(e.d), Math.round(e.v), Math.round(cum)]); });
+    rows.push(["Modal awal", Math.round(o.modal), ""]);
+    const csv = "\uFEFF" + rows.map((r) => r.map(q).join(";")).join("\r\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    a.download = "jurnal-trading-" + jrToday() + ".csv";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+
+  // ====== Simulasi compounding ======
+  function jsRp(n) { return (!isFinite(n) || n > 1e18) ? "terlalu besar" : rupiah(Math.round(n)); }
+  function jsCalc() {
+    const out = $("jsOut");
+    const bal = omUang($("jsBal").value), pct = trDec($("jsPct").value), n = Math.floor(Number($("jsN").value) || 0);
+    const unit = $("jsUnit").value, start = $("jsStart").value || jrToday();
+    if (!bal || !pct || n < 1) { out.innerHTML = '<div class="jr-empty">Isi saldo awal, profit % per periode, dan jumlah periode dulu.</div>'; return; }
+    if (pct <= -100) { out.innerHTML = '<div class="jr-empty">Profit % tidak valid.</div>'; return; }
+    if (n > 3650) { out.innerHTML = '<div class="jr-empty">Maksimal 3650 periode.</div>'; return; }
+    const sd = new Date(start + "T00:00:00");
+    let b = bal, cur = new Date(sd);
+    const pts = [{ d: new Date(sd), b: b }];
+    for (let i = 1; i <= n; i++) {
+      if (unit === "day") { do { cur.setDate(cur.getDate() + 1); } while (cur.getDay() === 0 || cur.getDay() === 6); }
+      else if (unit === "week") cur.setDate(cur.getDate() + 7);
+      else { const last = new Date(sd.getFullYear(), sd.getMonth() + i + 1, 0).getDate(); cur = new Date(sd.getFullYear(), sd.getMonth() + i, Math.min(sd.getDate(), last)); }
+      b = b * (1 + pct / 100);
+      pts.push({ d: new Date(cur), b: b });
+    }
+    const end = pts[pts.length - 1];
+    const step = Math.max(1, Math.ceil(pts.length / 150));
+    const sample = pts.filter((p, i) => i % step === 0 || i === pts.length - 1);
+    const ym = {};
+    pts.forEach((p) => { ym[p.d.getFullYear() + "-" + jrPad(p.d.getMonth() + 1)] = p; });
+    const mKeys = Object.keys(ym).sort().slice(0, 60);
+    const mult = end.b / bal;
+    let h = '<div class="jr-card" style="margin-top:12px"><div class="jr-sub" style="margin-top:0">Hasil simulasi</div>';
+    h += '<div class="jr-stats"><div><span>Tanggal selesai</span><b>' + jrDmy(jrYMD(end.d)) + "</b></div><div><span>Naik</span><b>" + (isFinite(mult) && mult < 1e6 ? mult.toFixed(2) + "\u00d7" : "sangat besar") + "</b></div></div>";
+    h += '<div class="jr-tot" style="color:' + (end.b >= bal ? JR_G : JR_R) + ';font-size:20px;text-align:center;margin:8px 0 2px">' + jsRp(end.b) + '</div><div class="jr-k2" style="text-align:center;margin-bottom:8px">Saldo akhir \u00b7 profit ' + jsRp(end.b - bal) + "</div>";
+    if (isFinite(end.b) && end.b < 1e18) h += jrChartCore(sample.map((p) => p.b), bal, jrCompact, [jrShortDate(jrYMD(sample[0].d)), jrShortDate(jrYMD(sample[Math.floor((sample.length - 1) / 2)].d)), jrShortDate(jrYMD(end.d))]);
+    h += '<div class="jr-sub">Saldo akhir tiap bulan</div><div class="jr-list">' + mKeys.map((k) => '<div class="jr-row"><span>' + JR_MONTHS[Number(k.slice(5)) - 1] + " " + k.slice(0, 4) + '</span><b style="color:#fff">' + jsRp(ym[k].b) + "</b><span></span></div>").join("") + "</div>";
+    h += '<div class="jr-hint">Hitungan matematis dengan profit konstan tiap periode. Trading nyata tidak sepasti ini, jadi anggap sebagai gambaran, bukan jaminan.</div></div>';
+    out.innerHTML = h;
+  }
+  function jsAvg() {
+    const o = jrLoad();
+    if (o.modal <= 0 || !o.entries.length) { alert("Isi Modal Awal dan catat minimal 1 hari di jurnal dulu."); return; }
+    let cum = 0; const rs = [];
+    o.entries.forEach((e) => { const eq = o.modal + cum; if (eq > 0) rs.push(e.v / eq * 100); cum += e.v; });
+    if (!rs.length) return;
+    $("jsPct").value = (rs.reduce((a, b) => a + b, 0) / rs.length).toFixed(2).replace(".", ",");
+    $("jsUnit").value = "day";
+  }
+
+  // ====== Tab Kalkulator / Jurnal ======
+  function jrBuild() {
+    const o = jrLoad();
+    $("jurnalPanel").innerHTML =
+      '<div class="tr-title" style="color:#2c7a54">\ud83d\udcd2 Jurnal Trading</div>' +
+      '<div class="tr-sub">Catat profit/loss harian, otomatis jadi laporan</div>' +
+      '<div class="tr-field"><label>Tanggal</label><input class="tr-input" type="date" id="jrDate" /></div>' +
+      '<div class="jr-seg" id="jrSign"><button type="button" data-jrsign="1" class="on p">\ud83d\udfe2 Profit</button><button type="button" data-jrsign="-1" class="l">\ud83d\udd34 Loss</button></div>' +
+      '<div class="tr-field"><label>Nominal hari ini <span>(Rp)</span></label><input class="tr-input" type="text" inputmode="numeric" id="jrAmt" placeholder="contoh: 150.000" /></div>' +
+      '<button class="tr-calc-btn" id="jrSaveBtn" style="background:#2c7a54">\ud83d\udcbe Simpan</button><div class="jr-msg" id="jrMsg"></div>' +
+      '<div class="tr-field" style="margin-top:12px"><label>Modal Awal <span>(Rp \u00b7 opsional, buat hitung Growth %)</span></label><input class="tr-input" type="text" inputmode="numeric" id="jrModal" placeholder="contoh: 10.000.000" value="' + (o.modal ? o.modal.toLocaleString("id-ID") : "") + '" /></div>' +
+      '<div id="jrReport"></div>' +
+      '<hr class="tr-divider" /><div class="tr-title2" style="color:#2c7a54">\ud83d\udd2e Simulasi Compounding</div><div class="tr-sub">Kira-kira saldo kamu jadi berapa kalau profit terus diputar</div>' +
+      '<div class="tr-field"><label>Saldo awal <span>(Rp)</span></label><input class="tr-input" type="text" inputmode="numeric" id="jsBal" placeholder="contoh: 10.000.000" /></div>' +
+      '<div class="tr-field"><label>Profit per periode <span>(%)</span></label><input class="tr-input" type="text" inputmode="decimal" id="jsPct" placeholder="contoh: 1,5" /></div>' +
+      '<div class="tr-hl"><select class="tr-select" id="jsUnit" style="width:60%"><option value="day">Hari trading (Sen\u2013Jum)</option><option value="week">Minggu</option><option value="month">Bulan</option></select><input class="tr-input" type="text" inputmode="numeric" id="jsN" placeholder="jumlah" style="width:40%" /></div>' +
+      '<div class="tr-field" style="margin-top:12px"><label>Tanggal mulai</label><input class="tr-input" type="date" id="jsStart" /></div>' +
+      '<button class="tr-calc-btn" id="jsCalcBtn" style="background:#2c7a54">\ud83d\udd2e Hitung Simulasi</button>' +
+      '<button type="button" class="jr-link" id="jsAvgBtn">Pakai rata-rata % harian dari jurnalku</button><div id="jsOut"></div>';
+    jrState.built = true;
+  }
+  function jrOpen() {
+    if (!jrState.built) jrBuild();
+    $("jrDate").value = jrToday();
+    if (!$("jsStart").value) $("jsStart").value = jrToday();
+    const o = jrLoad();
+    if (!$("jsBal").value) { const cur = o.modal + o.entries.reduce((a, e) => a + e.v, 0); if (cur > 0) $("jsBal").value = Math.round(cur).toLocaleString("id-ID"); }
+    jrRenderReport();
+  }
+  function trShowTab(t) {
+    $("tradingPanel").style.display = t === "calc" ? "block" : "none";
+    $("jurnalPanel").style.display = t === "jurnal" ? "block" : "none";
+    document.querySelectorAll("#trTabs button").forEach((b) => b.classList.toggle("on", b.dataset.trtab === t));
+    if (t === "jurnal") jrOpen();
+    window.scrollTo(0, 0);
+  }
+  $("trTabs").addEventListener("click", (e) => { const b = e.target.closest("[data-trtab]"); if (b) trShowTab(b.dataset.trtab); });
+  $("jurnalPanel").addEventListener("click", (e) => {
+    const t = e.target;
+    const sg = t.closest("[data-jrsign]");
+    if (sg) { jrState.sign = Number(sg.dataset.jrsign); document.querySelectorAll("#jrSign button").forEach((b) => { b.classList.remove("on", "p", "l"); }); sg.classList.add("on", jrState.sign > 0 ? "p" : "l"); return; }
+    const md = t.closest("[data-jrmode]");
+    if (md) { jrState.mode = md.dataset.jrmode; jrRenderReport(); return; }
+    const dl = t.closest("[data-jrdel]");
+    if (dl) { jrDelete(dl.dataset.jrdel); return; }
+    if (t.closest("#jrSaveBtn")) { jrSaveEntry(); return; }
+    if (t.closest("#jrDlBtn")) { jrDownload(); return; }
+    if (t.closest("#jsCalcBtn")) { jsCalc(); return; }
+    if (t.closest("#jsAvgBtn")) { jsAvg(); return; }
+  });
+  $("jurnalPanel").addEventListener("input", (e) => {
+    const id = e.target.id;
+    if (id === "jrAmt" || id === "jsBal" || id === "jsN" || id === "jrModal") jrFmtField(e.target);
+    if (id === "jrModal") { const o = jrLoad(); o.modal = omUang(e.target.value); jrSave(o); jrRenderReport(); }
+  });
+  $("jurnalPanel").addEventListener("change", (e) => {
+    if (e.target.id === "jrRange") { jrState.range = e.target.value; jrRenderReport(); }
+  });
 </script>
 </body>
 </html>

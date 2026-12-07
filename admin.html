@@ -438,53 +438,21 @@
     <div class="bar">
       <div class="logo" id="brandLogo">🐔</div>
       <h1 class="brand-title">AMYAM FRESH CHICKEN</h1>
-      <div class="spacer"></div>
-      <span class="mode-badge" id="modeBadge" title="Real-time aktif"><span class="dot live"></span></span>
     </div>
   </header>
 
   <main>
     <div class="screen" id="screenHome">
       <div class="menu">
-        <button class="menu-btn pesanan" id="goPesanan">
-          <span class="menu-ico">📥</span>
-          <span class="menu-tx"><b>Pesanan Masuk</b><small>Lihat &amp; proses pesanan pelanggan</small></span>
-          <span class="menu-badge" id="menuBaru"></span>
-        </button>
         <button class="menu-btn omset" id="goOmset">
           <span class="menu-ico">💰</span>
           <span class="menu-tx"><b>Kalkulator Omset</b><small>Hitung setoran &amp; cetak struk</small></span>
         </button>
         <button class="menu-btn omset" id="goTrading">
           <span class="menu-ico">📈</span>
-          <span class="menu-tx"><b>Kalkulator Risiko Trading</b><small>Hitung lot size &amp; konversi poin</small></span>
+          <span class="menu-tx"><b>TRADING CALCULATOR</b><small>Hitung lot size &amp; konversi poin</small></span>
         </button>
       </div>
-    </div>
-
-    <div class="screen" id="screenPesanan" hidden>
-      <button class="back-btn" data-home>← Menu</button>
-      <div class="stats">
-        <div class="stat"><div class="n" id="stTotal">0</div><div class="l">Total</div></div>
-        <div class="stat baru"><div class="n" id="stBaru">0</div><div class="l">Baru</div></div>
-        <div class="stat proses"><div class="n" id="stProses">0</div><div class="l">Diproses</div></div>
-        <div class="stat selesai"><div class="n" id="stSelesai">0</div><div class="l">Selesai</div></div>
-      </div>
-
-      <div class="tabs" id="tabs">
-        <button class="tab active" data-f="all">Semua</button>
-        <button class="tab" data-f="Baru">Baru</button>
-        <button class="tab" data-f="Diproses">Diproses</button>
-        <button class="tab" data-f="Selesai">Selesai</button>
-      </div>
-
-      <div class="clear-row">
-        <button class="ghost-btn danger" id="clearBtn" title="Kosongkan semua pesanan">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path><path d="M10 11v6M14 11v6"></path></svg>
-          Bersihkan
-        </button>
-      </div>
-      <div class="orders" id="orders"></div>
     </div>
 
     <div class="screen" id="screenOmset" hidden>
@@ -501,279 +469,12 @@
   </main>
 
 <script>
-/*
-  AMYAM FRESH CHICKEN - Lapisan data pesanan (dipakai bersama oleh index.html & admin.html)
-
-  MODE:
-  - LOKAL (default): pesanan disimpan di localStorage & tersinkron real-time antar-tab
-    di perangkat/browser yang SAMA. Cocok untuk uji coba di satu perangkat.
-  - CLOUD (lintas perangkat, real-time): isi firebaseConfig di bawah dengan konfigurasi
-    proyek Firebase Anda. Pelanggan mengirim dari HP mereka, admin melihat masuk seketika.
-
-  Cara mengaktifkan CLOUD:
-  1. Buat proyek gratis di https://console.firebase.google.com
-  2. Tambahkan Web App, salin objek konfigurasinya.
-  3. Aktifkan Firestore Database (mode production/test).
-  4. Tempel konfigurasi ke firebaseConfig di bawah ini.
-*/
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCTFtSmVZ06ivt06E8pLdgviZZ8JT_AAEk",
-  authDomain: "amyam-fresh-chicken.firebaseapp.com",
-  projectId: "amyam-fresh-chicken",
-  storageBucket: "amyam-fresh-chicken.firebasestorage.app",
-  messagingSenderId: "301226610105",
-  appId: "1:301226610105:web:57f44c447d60e362f63a68",
-  measurementId: "G-VS67E9Z7H0"
-}; // <- mode CLOUD aktif (lintas perangkat, real-time)
-
-window.AmyamStore = (function () {
-  const KEY = "amyam_orders";
-  const listeners = new Set();
-  let orders = [];
-  let mode = "local";
-  let cloud = null;
-  let bc = null;
-
-  function uid() {
-    return "o_" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-  function emit() {
-    const snap = orders.slice();
-    listeners.forEach((cb) => cb(snap));
-  }
-  function sortOrders() {
-    orders.sort((a, b) => new Date(b.waktu) - new Date(a.waktu));
-  }
-
-  /* ---------------- MODE LOKAL ---------------- */
-  function loadLocal() {
-    try {
-      orders = JSON.parse(localStorage.getItem(KEY) || "[]");
-    } catch (e) {
-      orders = [];
-    }
-    sortOrders();
-  }
-  function persistLocal() {
-    localStorage.setItem(KEY, JSON.stringify(orders));
-    if (bc) bc.postMessage("changed");
-  }
-  function initLocal() {
-    loadLocal();
-    if (orders.length === 0 && window.__AMYAM_DEMO === true) {
-      const now = Date.now();
-      orders = [
-        { id: uid(), nama: "Warung Bu Sri", pesanan: "Ayam potong 5 kg\nDada fillet 2 kg", status: "Baru", waktu: new Date(now - 2 * 60000).toISOString() },
-        { id: uid(), nama: "RM Padang Sederhana", pesanan: "Ayam kampung 10 ekor\nHati ampela 1 kg", status: "Diproses", waktu: new Date(now - 18 * 60000).toISOString() },
-        { id: uid(), nama: "Toko Frozen Berkah", pesanan: "Sayap 8 kg\nPaha bawah 6 kg\nCeker 3 kg", status: "Selesai", waktu: new Date(now - 65 * 60000).toISOString() },
-        { id: uid(), nama: "Katering Melati", pesanan: "Dada fillet 4 kg", status: "Baru", waktu: new Date(now - 1 * 60000).toISOString() },
-      ];
-      sortOrders();
-    }
-    try {
-      bc = new BroadcastChannel("amyam_orders");
-      bc.onmessage = () => {
-        loadLocal();
-        emit();
-      };
-    } catch (e) {}
-    window.addEventListener("storage", (e) => {
-      if (e.key === KEY) {
-        loadLocal();
-        emit();
-      }
-    });
-  }
-
-  /* ---------------- MODE CLOUD (Firebase Firestore) ---------------- */
-  async function initCloud(cfg) {
-    const appMod = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js");
-    const fsMod = await import("https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js");
-    const app = appMod.initializeApp(cfg);
-    const db = fsMod.getFirestore(app);
-    cloud = { db, fs: fsMod };
-    mode = "cloud";
-    const q = fsMod.query(fsMod.collection(db, "orders"), fsMod.orderBy("waktu", "desc"));
-    fsMod.onSnapshot(q, (snap) => {
-      orders = snap.docs.map((d) => Object.assign({ id: d.id }, d.data()));
-      emit();
-    });
-  }
-
-  /* ---------------- API PUBLIK ---------------- */
-  async function addOrder(data) {
-    const order = {
-      nama: String(data.nama || "").trim(),
-      hp: String(data.hp || "").trim(),
-      pesanan: String(data.pesanan || "").trim(),
-      status: "Baru",
-      waktu: new Date().toISOString(),
-    };
-    if (mode === "cloud") {
-      await cloud.fs.addDoc(cloud.fs.collection(cloud.db, "orders"), order);
-    } else {
-      order.id = uid();
-      orders.unshift(order);
-      persistLocal();
-      emit();
-    }
-    return order;
-  }
-
-  async function updateStatus(id, status) {
-    if (mode === "cloud") {
-      await cloud.fs.updateDoc(cloud.fs.doc(cloud.db, "orders", id), { status });
-    } else {
-      const o = orders.find((x) => x.id === id);
-      if (o) {
-        o.status = status;
-        persistLocal();
-        emit();
-      }
-    }
-  }
-
-  async function remove(id) {
-    if (mode === "cloud") {
-      await cloud.fs.deleteDoc(cloud.fs.doc(cloud.db, "orders", id));
-    } else {
-      orders = orders.filter((x) => x.id !== id);
-      persistLocal();
-      emit();
-    }
-  }
-
-  async function clearAll() {
-    if (mode === "cloud") {
-      const snap = await cloud.fs.getDocs(cloud.fs.collection(cloud.db, "orders"));
-      await Promise.all(snap.docs.map((d) => cloud.fs.deleteDoc(d.ref)));
-    } else {
-      orders = [];
-      persistLocal();
-      emit();
-    }
-  }
-
-  function subscribe(cb) {
-    listeners.add(cb);
-    cb(orders.slice());
-    return () => listeners.delete(cb);
-  }
-
-  function getMode() {
-    return mode;
-  }
-
-  const ready = (async () => {
-    if (firebaseConfig) {
-      try {
-        await initCloud(firebaseConfig);
-      } catch (e) {
-        console.error("Mode cloud gagal, beralih ke mode lokal:", e);
-        initLocal();
-        emit();
-      }
-    } else {
-      initLocal();
-      emit();
-    }
-  })();
-
-  return { subscribe, addOrder, updateStatus, remove, clearAll, getMode, ready };
-})();
-
-</script>
-<script>
   const $ = (id) => document.getElementById(id);
-  let allOrders = [];
-  let filter = "all";
-
-  function fmtTime(iso) {
-    const d = new Date(iso);
-    const now = new Date();
-    const diff = Math.floor((now - d) / 60000);
-    if (diff < 1) return "Baru saja";
-    if (diff < 60) return diff + " menit lalu";
-    return d.toLocaleString("id-ID", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
-  }
   function fmtFull(iso) {
     const d = new Date(iso);
     return d.toLocaleString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
   }
   function esc(s) { return String(s).replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c])); }
-
-  function render() {
-    const total = allOrders.length;
-    const baru = allOrders.filter((o) => o.status === "Baru").length;
-    const proses = allOrders.filter((o) => o.status === "Diproses").length;
-    const selesai = allOrders.filter((o) => o.status === "Selesai").length;
-    $("stTotal").textContent = total;
-    $("stBaru").textContent = baru;
-    $("stProses").textContent = proses;
-    $("stSelesai").textContent = selesai;
-    const mb = $("menuBaru"); if (mb) mb.textContent = baru > 0 ? baru + " baru" : "";
-
-    const list = filter === "all" ? allOrders : allOrders.filter((o) => o.status === filter);
-    const wrap = $("orders");
-
-    if (list.length === 0) {
-      wrap.innerHTML =
-        '<div class="empty" style="grid-column:1/-1"><div class="ico">📭</div><h3>Belum ada pesanan</h3><p>Pesanan dari pelanggan akan muncul di sini secara otomatis.</p></div>';
-      return;
-    }
-
-    wrap.innerHTML = list
-      .map((o) => {
-        let actions = "";
-        if (o.status === "Baru")
-          actions = `<button class="act proses" data-a="proses" data-id="${o.id}">Proses</button>`;
-        else if (o.status === "Diproses")
-          actions =
-            `<button class="act undo" data-a="baru" data-id="${o.id}" title="Kembalikan ke Baru">↩</button>` +
-            `<button class="act selesai" data-a="selesai" data-id="${o.id}">Selesai</button>`;
-        else
-          actions = `<button class="act undo" data-a="proses" data-id="${o.id}" title="Kembali ke Diproses">↩ Buka lagi</button>`;
-
-        return `<div class="order">
-          <div class="head">
-            <div class="who"><h3>${esc(o.nama)}</h3><time>${fmtFull(o.waktu)} · ${fmtTime(o.waktu)}</time>${o.hp ? `<div class="hp">📞 ${esc(o.hp)}</div>` : ""}</div>
-            <span class="badge ${o.status}">${o.status}</span>
-          </div>
-          <div class="body">${esc(o.pesanan)}</div>
-          <div class="actions">
-            ${actions}
-            <button class="act del" data-a="del" data-id="${o.id}" title="Hapus">🗑</button>
-          </div>
-        </div>`;
-      })
-      .join("");
-  }
-
-  // Event delegation untuk aksi kartu
-  $("orders").addEventListener("click", async (e) => {
-    const btn = e.target.closest("button[data-a]");
-    if (!btn) return;
-    const id = btn.dataset.id;
-    const a = btn.dataset.a;
-    if (a === "proses") await AmyamStore.updateStatus(id, "Diproses");
-    else if (a === "selesai") await AmyamStore.updateStatus(id, "Selesai");
-    else if (a === "baru") await AmyamStore.updateStatus(id, "Baru");
-    else if (a === "del") { if (confirm("Hapus pesanan ini?")) await AmyamStore.remove(id); }
-  });
-
-  // Tabs
-  $("tabs").addEventListener("click", (e) => {
-    const t = e.target.closest(".tab");
-    if (!t) return;
-    filter = t.dataset.f;
-    document.querySelectorAll(".tab").forEach((x) => x.classList.toggle("active", x === t));
-    render();
-  });
-
-  $("clearBtn").addEventListener("click", async () => {
-    if (confirm("Kosongkan SEMUA pesanan? Tindakan ini tidak bisa dibatalkan.")) await AmyamStore.clearAll();
-  });
 
   // ====== KALKULASI OMSET (modul terpisah, tidak terhubung dengan data pesanan) ======
   const OM_KEYS = { setor: "amyam_harga_setor", jerohan: "amyam_harga_jerohan" };
@@ -798,7 +499,7 @@ window.AmyamStore = (function () {
     $("omsetPanel").innerHTML = `
       <div class="om-title">\ud83d\udcb0 Kalkulasi Omset</div>
 
-      <div class="om-info">ℹ️ Potongan wajib tetap: <b>Rp 155.000</b><br>Potongan bobot — ayam <b>7 kg</b>, jerohan <b>5 kg</b>.</div>
+      <div class="om-info">ℹ️ Potongan wajib tetap: <b>Rp 55.000</b><br>Potongan bobot — ayam <b>7 kg</b>, jerohan <b>5 kg</b>.</div>
 
       <div class="om-ai-row"><span class="om-ai-tag" id="aiTag"></span><button class="om-ai-btn" type="button" id="aiKeyBtn">🔑 Scan AI</button></div>
 
@@ -907,7 +608,7 @@ window.AmyamStore = (function () {
     const uangEfektif = uangMasuk + totalBayaran;
     const POT_AYAM = 7;        // kg, potongan wajib bobot ayam
     const POT_JEROHAN = 5;     // kg, potongan wajib bobot jerohan
-    const POT_WAJIB = 155000;  // Rp, potongan wajib
+    const POT_WAJIB = 55000;  // Rp, potongan wajib
     const netAyam = bAyam > 0 ? Math.max(0, Math.round((bAyam - POT_AYAM) * 10) / 10) : 0;
     const netJerohan = bJerohan > 0 ? Math.max(0, bJerohan - POT_JEROHAN) : 0;
     const subAyam = Math.round(netAyam * hSetor);
@@ -1558,30 +1259,15 @@ window.AmyamStore = (function () {
   });
 
   function showScreen(name) {
-    ["Home", "Pesanan", "Omset", "Trading"].forEach((n) => {
+    ["Home", "Omset", "Trading"].forEach((n) => {
       const el = $("screen" + n);
       if (el) el.hidden = n.toLowerCase() !== name;
     });
     window.scrollTo(0, 0);
   }
-  $("goPesanan").addEventListener("click", () => showScreen("pesanan"));
   $("goOmset").addEventListener("click", () => { renderOmset(); updateAiTag(); showScreen("omset"); });
   $("goTrading").addEventListener("click", () => { renderTradeCalc(); showScreen("trading"); if ($("trTabs")) { $("tradingPanel").style.display = "block"; $("jurnalPanel").style.display = "none"; document.querySelectorAll("#trTabs button").forEach((b) => b.classList.toggle("on", b.dataset.trtab === "calc")); } });
   document.querySelectorAll("[data-home]").forEach((b) => b.addEventListener("click", () => showScreen("home")));
-
-  // Langganan data real-time
-  AmyamStore.ready.then(() => {
-    const mode = AmyamStore.getMode();
-    $("modeBadge").innerHTML =
-      mode === "cloud"
-        ? '<span class="dot live"></span>'
-        : '<span class="dot"></span>';
-    $("modeBadge").title = mode === "cloud" ? "Real-time aktif (cloud)" : "Mode lokal (perangkat ini)";
-  });
-  AmyamStore.subscribe((orders) => {
-    allOrders = orders;
-    render();
-  });
 
   // ====== Kalkulator Risiko Trading (terpisah dari kalkulator ayam) ======
   const TR_PAIRS = {
@@ -1612,7 +1298,7 @@ window.AmyamStore = (function () {
     const accOpts = Object.keys(TR_ACCOUNTS).map((k) => '<option value="' + k + '"' + (k === savedAcc ? " selected" : "") + '>' + TR_ACCOUNTS[k].label + '</option>').join("");
     const pairOpts = Object.keys(TR_PAIRS).map((k) => '<option value="' + k + '"' + (k === savedPair ? " selected" : "") + '>' + TR_PAIRS[k].label + '</option>').join("");
     $("tradingPanel").innerHTML =
-      '<div class="tr-title">\ud83d\udcc8 Kalkulator Risiko Trading</div>' +
+      '<div class="tr-title">\ud83d\udcc8 TRADING CALCULATOR</div>' +
       '<div class="tr-sub">Hitung lot size dari nominal risiko (IDR)</div>' +
       '<div class="tr-field"><label>Exchange <span>(nilai tukar broker \u00b7 IDR per 1 USD)</span></label><input class="tr-input" type="text" inputmode="numeric" id="trExchange" placeholder="contoh: 16000" value="' + savedEx + '" /></div>' +
       '<div class="tr-field"><label>Account Type <span>(tipe akun broker)</span></label><select class="tr-select" id="trAccount">' + accOpts + '</select></div>' +

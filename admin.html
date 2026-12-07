@@ -345,6 +345,15 @@
   .rp-erow b { color: #fff; text-align: right; }
   .rp-warn { margin-top: 12px; color: #ffb347; font-size: 13px; }
   .rp-note { margin-top: 14px; font-size: 12px; color: #888; line-height: 1.5; }
+  /* ====== Unique Code Generator ====== */
+  .kd-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 26px; font-weight: 800; letter-spacing: 2px; text-align: center; padding: 18px 10px; background: #f1f8f4; border: 2px dashed #2c7a54; border-radius: 12px; color: #1f5e3f; word-break: break-all; user-select: all; }
+  .kd-in { text-transform: uppercase; font-family: ui-monospace, Menlo, Consolas, monospace; letter-spacing: 2px; }
+  .kd-list { max-height: 280px; overflow-y: auto; }
+  .kd-row { display: flex; align-items: center; gap: 6px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+  .kd-mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 15px; letter-spacing: 1px; color: #1f5e3f; }
+  .kd-meta { font-size: 11px; color: #888; margin-top: 2px; overflow-wrap: anywhere; }
+  .kd-b { margin-left: auto; border: 0; background: transparent; font-size: 16px; cursor: pointer; padding: 4px 6px; }
+  .kd-b + .kd-b { margin-left: 0; }
   /* ====== Jurnal Trading ====== */
   .tr-tabs { display: flex; gap: 8px; max-width: 420px; margin: 0 auto 12px; }
   .tr-tabs button { flex: 1; padding: 10px; border: 1px solid var(--border); border-radius: 999px; background: #fff; font-family: inherit; font-size: 14px; font-weight: 700; color: #666; cursor: pointer; }
@@ -444,6 +453,10 @@
   <main>
     <div class="screen" id="screenHome">
       <div class="menu">
+        <button class="menu-btn pesanan" id="goKode">
+          <span class="menu-ico">🔑</span>
+          <span class="menu-tx"><b>Unique Code Generator</b><small>Buat kode lisensi acak yang sulit ditebak</small></span>
+        </button>
         <button class="menu-btn omset" id="goOmset">
           <span class="menu-ico">💰</span>
           <span class="menu-tx"><b>Kalkulator Omset</b><small>Hitung setoran &amp; cetak struk</small></span>
@@ -453,6 +466,11 @@
           <span class="menu-tx"><b>TRADING CALCULATOR</b><small>Hitung lot size &amp; konversi poin</small></span>
         </button>
       </div>
+    </div>
+
+    <div class="screen" id="screenKode" hidden>
+      <button class="back-btn" data-home>← Menu</button>
+      <div class="omset-panel show" id="kodePanel"></div>
     </div>
 
     <div class="screen" id="screenOmset" hidden>
@@ -1259,7 +1277,7 @@
   });
 
   function showScreen(name) {
-    ["Home", "Omset", "Trading"].forEach((n) => {
+    ["Home", "Kode", "Omset", "Trading"].forEach((n) => {
       const el = $("screen" + n);
       if (el) el.hidden = n.toLowerCase() !== name;
     });
@@ -2022,6 +2040,158 @@
   });
   $("jurnalPanel").addEventListener("change", (e) => {
     if (e.target.id === "jrRange") { jrState.range = e.target.value; jrRenderReport(); }
+  });
+
+  // ====== Unique Code Generator (kode lisensi: awalan 3 + acak + akhiran 3) ======
+  const KD_KEY = "amyam_kode";
+  const KD_SETS = { mix: "ABCDEFGHJKMNPQRSTUVWXYZ23456789", huruf: "ABCDEFGHJKMNPQRSTUVWXYZ", angka: "0123456789" };
+  const kdState = { built: false, cur: null, saved: false };
+  function kdLoad() {
+    let a = [];
+    try { a = JSON.parse(localStorage.getItem(KD_KEY) || "[]"); } catch (e) { a = []; }
+    return Array.isArray(a) ? a.filter((x) => x && typeof x.c === "string") : [];
+  }
+  function kdSave(a) {
+    try { localStorage.setItem(KD_KEY, JSON.stringify(a.slice(0, 1000))); }
+    catch (e) { alert("Riwayat kode gagal disimpan (penyimpanan browser penuh/diblokir)."); }
+  }
+  // angka acak 0..n-1 dari crypto, tanpa bias (rejection sampling)
+  function kdRand(n) {
+    const lim = Math.floor(4294967296 / n) * n, buf = new Uint32Array(1);
+    let v;
+    do { crypto.getRandomValues(buf); v = buf[0]; } while (v >= lim);
+    return v % n;
+  }
+  function kdClean(v) { return String(v == null ? "" : v).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 3); }
+  function kdLen() { return Math.max(3, Math.min(12, Math.floor(Number($("kdLen").value) || 4))); }
+  function kdShown(raw) { return $("kdDash") && $("kdDash").checked ? raw.slice(0, 3) + "-" + raw.slice(3, -3) + "-" + raw.slice(-3) : raw; }
+  function kdMsg(t, bad) { const m = $("kdMsg"); if (m) { m.style.color = bad ? "#c0392b" : "#2c7a54"; m.textContent = t; } }
+  function kdStrength() {
+    const set = KD_SETS[$("kdSet").value] || KD_SETS.mix, len = kdLen();
+    const combos = Math.pow(set.length, len);
+    const pre = kdClean($("kdPre").value) || "???", suf = kdClean($("kdSuf").value) || "???";
+    const lv = combos < 1e5 ? "\ud83d\udd34 lemah" : combos < 1e7 ? "\ud83d\udfe1 cukup" : "\ud83d\udfe2 kuat";
+    $("kdInfo").innerHTML = "Bentuk: <b>" + pre + "</b>" + "\u2022".repeat(len) + "<b>" + suf + "</b> (" + (6 + len) + " karakter)<br>Bagian tengah ada <b>" + combos.toLocaleString("id-ID") + "</b> kemungkinan \u00b7 " + lv + ". Makin panjang bagian tengah, makin sulit ditebak.";
+  }
+  function kdGenerate() {
+    const pre = kdClean($("kdPre").value), suf = kdClean($("kdSuf").value);
+    if (pre.length !== 3 || suf.length !== 3) { kdMsg("Awalan dan akhiran harus masing-masing 3 karakter (huruf/angka).", true); return; }
+    if (!window.crypto || !crypto.getRandomValues) { kdMsg("Browser ini tidak mendukung pengacak aman. Coba browser lain.", true); return; }
+    const len = kdLen(), set = KD_SETS[$("kdSet").value] || KD_SETS.mix;
+    const used = new Set(kdLoad().map((x) => x.c));
+    let raw = null;
+    for (let i = 0; i < 300 && !raw; i++) {
+      let mid = "";
+      for (let k = 0; k < len; k++) mid += set[kdRand(set.length)];
+      const c = pre + mid + suf;
+      if (!used.has(c)) raw = c;
+    }
+    const space = Math.pow(set.length, len);
+    if (!raw && space <= 200000) {
+      // ruang kombinasi kecil: data semua slot yang masih kosong, lalu pilih satu secara acak
+      const free = [];
+      for (let n = 0; n < space; n++) {
+        let mid = "", x = n;
+        for (let k = 0; k < len; k++) { mid = set[x % set.length] + mid; x = Math.floor(x / set.length); }
+        if (!used.has(pre + mid + suf)) free.push(pre + mid + suf);
+      }
+      if (free.length) raw = free[kdRand(free.length)];
+    }
+    if (!raw) { kdState.cur = null; kdRenderResult(); kdMsg("Semua kombinasi untuk awalan/akhiran ini sudah pernah dipakai. Perpanjang bagian tengah atau ganti awalan/akhiran.", true); return; }
+    kdState.cur = raw; kdState.saved = false;
+    kdMsg("", false);
+    kdRenderResult();
+  }
+  function kdRenderResult() {
+    const box = $("kdResult");
+    if (!kdState.cur) { box.innerHTML = ""; return; }
+    box.innerHTML = '<div class="kd-code" id="kdCode">' + kdShown(kdState.cur) + '</div>' +
+      '<div class="tr-field" style="margin-top:10px"><label>Catatan <span>(nama pelanggan / masa berlaku \u00b7 opsional)</span></label><input class="tr-input" type="text" id="kdNote" maxlength="80" placeholder="contoh: Budi \u00b7 sewa 1 bulan" ' + (kdState.saved ? "disabled" : "") + ' /></div>' +
+      '<button class="tr-calc-btn" id="kdCopyBtn" style="background:#2c7a54">' + (kdState.saved ? "\u2705 Sudah disalin & disimpan" : "\ud83d\udccb Salin & simpan ke riwayat") + '</button>' +
+      '<div class="tr-hint" style="margin-top:6px">Kalau belum cocok, tekan Generate lagi. Kode baru hanya masuk riwayat kalau kamu tekan tombol hijau.</div>';
+  }
+  function kdCopyText(t) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise((res, rej) => {
+      try {
+        const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove();
+        ok ? res() : rej(new Error("copy gagal"));
+      } catch (e) { rej(e); }
+    });
+  }
+  function kdCopySave() {
+    if (!kdState.cur || kdState.saved) return;
+    const raw = kdState.cur, note = ($("kdNote") ? $("kdNote").value : "").trim();
+    const a = kdLoad();
+    if (!a.some((x) => x.c === raw)) { a.unshift({ c: raw, t: new Date().toISOString(), n: note }); kdSave(a); }
+    kdState.saved = true;
+    kdCopyText(kdShown(raw)).then(() => kdMsg("\u2705 Kode disalin dan disimpan.", false), () => kdMsg("Tersimpan, tapi gagal menyalin otomatis. Salin manual dari kotak kode.", true));
+    kdRenderResult(); kdRenderHistory();
+  }
+  function kdRenderHistory() {
+    const box = $("kdHist"), a = kdLoad();
+    $("kdHistTitle").textContent = "Riwayat kode (" + a.length + ")";
+    if (!a.length) { box.innerHTML = '<div class="jr-empty" style="color:#999">Belum ada kode tersimpan.</div>'; return; }
+    box.innerHTML = a.map((x, i) => {
+      const d = new Date(x.t);
+      return '<div class="kd-row"><div style="min-width:0"><b class="kd-mono">' + kdShown(x.c) + '</b><div class="kd-meta">' + (isNaN(d) ? "" : d.toLocaleDateString("id-ID") + " " + d.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })) + (x.n ? " \u00b7 " + esc(x.n) : "") + '</div></div><button type="button" class="kd-b" data-kdcopy="' + i + '">\ud83d\udccb</button><button type="button" class="kd-b" data-kddel="' + i + '">\ud83d\uddd1\ufe0f</button></div>';
+    }).join("");
+  }
+  function kdDownload() {
+    const a = kdLoad();
+    if (!a.length) { alert("Belum ada kode untuk diunduh."); return; }
+    const q = (v) => '"' + String(v).replace(/"/g, '""') + '"';
+    const rows = [["Kode", "Catatan", "Dibuat"]].concat(a.map((x) => [x.c, x.n || "", x.t]));
+    const csv = "\uFEFF" + rows.map((r) => r.map(q).join(";")).join("\r\n");
+    const l = document.createElement("a");
+    l.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    l.download = "kode-lisensi-" + jrToday() + ".csv";
+    document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(() => URL.revokeObjectURL(l.href), 2000);
+  }
+  function kdBuild() {
+    $("kodePanel").innerHTML =
+      '<div class="tr-title" style="color:#2c7a54">\ud83d\udd11 Unique Code Generator</div>' +
+      '<div class="tr-sub">Kode lisensi acak yang sulit ditebak, tanpa pola yang bisa kamu hafal</div>' +
+      '<div style="display:flex;gap:10px"><div class="tr-field" style="flex:1"><label>Awalan <span>(3 karakter)</span></label><input class="tr-input kd-in" type="text" id="kdPre" maxlength="3" autocapitalize="characters" autocomplete="off" placeholder="ABC" /></div>' +
+      '<div class="tr-field" style="flex:1"><label>Akhiran <span>(3 karakter)</span></label><input class="tr-input kd-in" type="text" id="kdSuf" maxlength="3" autocapitalize="characters" autocomplete="off" placeholder="XYZ" /></div></div>' +
+      '<div class="tr-field"><label>Isi bagian tengah</label><div class="tr-hl"><select class="tr-select" id="kdSet" style="width:62%"><option value="mix">Huruf + angka</option><option value="huruf">Huruf saja</option><option value="angka">Angka saja</option></select><input class="tr-input" type="text" inputmode="numeric" id="kdLen" value="4" maxlength="2" style="width:38%" /></div><div class="tr-hint">Angka di kanan = jumlah karakter tengah (3\u201312). Huruf/angka yang mirip (0/O, 1/I/L) tidak dipakai biar tidak salah baca.</div></div>' +
+      '<div class="tr-hint" id="kdInfo" style="margin-bottom:10px"></div>' +
+      '<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin-bottom:12px"><input type="checkbox" id="kdDash" /> Tampilkan dengan tanda hubung (ABC-XXXX-XYZ)</label>' +
+      '<button class="tr-calc-btn" id="kdGenBtn" style="background:#2c7a54">\ud83c\udfb2 Generate</button><div class="jr-msg" id="kdMsg"></div>' +
+      '<div id="kdResult"></div>' +
+      '<hr class="tr-divider" /><div class="tr-title2" id="kdHistTitle" style="color:#2c7a54">Riwayat kode</div>' +
+      '<div class="tr-sub">Generator otomatis menghindari kode yang sudah ada di sini, jadi tidak akan kembar.</div>' +
+      '<div class="kd-list" id="kdHist"></div>' +
+      '<button type="button" class="jr-dl" id="kdDlBtn" style="background:#f4f4f4;color:#333;border-color:#ddd">\u2b07\ufe0f Unduh riwayat (CSV)</button>';
+    kdState.built = true;
+    kdStrength(); kdRenderHistory();
+  }
+  function kdOpen() { if (!kdState.built) kdBuild(); }
+  $("goKode").addEventListener("click", () => { kdOpen(); showScreen("kode"); });
+  $("kodePanel").addEventListener("click", (e) => {
+    const t = e.target;
+    if (t.closest("#kdGenBtn")) { kdGenerate(); return; }
+    if (t.closest("#kdCopyBtn")) { kdCopySave(); return; }
+    if (t.closest("#kdDlBtn")) { kdDownload(); return; }
+    const c = t.closest("[data-kdcopy]");
+    if (c) { const x = kdLoad()[Number(c.dataset.kdcopy)]; if (x) kdCopyText(kdShown(x.c)).then(() => kdMsg("\u2705 Disalin: " + kdShown(x.c), false), () => kdMsg("Gagal menyalin otomatis.", true)); return; }
+    const d = t.closest("[data-kddel]");
+    if (d) {
+      const a = kdLoad(), x = a[Number(d.dataset.kddel)];
+      if (x && confirm("Hapus kode " + kdShown(x.c) + " dari riwayat?\n(Kode yang dihapus bisa muncul lagi saat generate.)")) { a.splice(Number(d.dataset.kddel), 1); kdSave(a); kdRenderHistory(); }
+    }
+  });
+  $("kodePanel").addEventListener("input", (e) => {
+    const id = e.target.id;
+    if (id === "kdPre" || id === "kdSuf") { const v = kdClean(e.target.value); if (e.target.value !== v) e.target.value = v; kdStrength(); }
+    if (id === "kdLen") { e.target.value = e.target.value.replace(/\D/g, "").slice(0, 2); kdStrength(); }
+  });
+  $("kodePanel").addEventListener("change", (e) => {
+    if (e.target.id === "kdSet") kdStrength();
+    if (e.target.id === "kdLen") { e.target.value = kdLen(); kdStrength(); }
+    if (e.target.id === "kdDash") { kdRenderResult(); kdRenderHistory(); }
   });
 </script>
 </body>
